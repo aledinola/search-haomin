@@ -1,0 +1,107 @@
+%opening
+
+
+\documentclass{article}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{amsmath}
+
+\setcounter{MaxMatrixCols}{10}
+%TCIDATA{OutputFilter=Latex.dll}
+%TCIDATA{Version=5.50.0.2953}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%TCIDATA{LastRevised=Monday, June 01, 2026 00:53:48}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+
+\input{tcilatex}
+
+\begin{document}
+
+\title{Life cycle model with job search frictions}
+\author{Alessandro Di Nola}
+\maketitle
+
+\begin{abstract}
+\end{abstract}
+
+\section{Model}
+
+State variables:
+
+\begin{itemize}
+\item Asset holdings $a \in R_+$ 
+
+\item Employment $\ell \in \left\lbrace 0,1 \right\rbrace $ 
+
+\item Age $j=1,..,J$, with $1<J_{R}<J$ retirement age
+\end{itemize}
+
+Choice variables:
+
+\begin{itemize}
+\item Search effort $s \in S$ 
+
+\item Next-period asset holdings $a^{\prime }\geq 0$
+\end{itemize}
+
+Action space: $(s,a^{\prime },a,\ell ,j)$
+
+\textbf{Recursive problem of the household}:
+
+\begin{equation*}
+V(a,\ell ,j)=\max_{s,a^{\prime }}\left\{ u(c)-\kappa (s)+\beta \sum_{\ell
+^{\prime }}V(a^{\prime },\ell ^{\prime },j+1)\pi (\ell ,\ell ^{\prime
+}|s)\right\} 
+\end{equation*}%
+subject to%
+\begin{equation*}
+c+a^{\prime }=(1+r)a+w\ell +\mu ^{n}w(1-\ell )\text{ if }j<J_{R}
+\end{equation*}%
+\begin{equation*}
+c+a^{\prime }=(1+r)a+w^{r}\text{ if }j\geq J_{R}
+\end{equation*}%
+\begin{equation*}
+a^{\prime }\geq 0
+\end{equation*}
+
+The feasible set for search effort is $S=\left\{ \overline{s}_{1},..,%
+\overline{s}_{n_{s}}\right\} $ if $\ell =0$ (unemployed) and $S=\left\{
+0\right\} $ if $\ell =1$ (employed) or $j\geq J_{R}$
+
+The transition matrix for employment is defined as%
+\begin{equation*}
+\pi (\ell ,\ell ^{\prime }|s)=%
+\begin{tabular}{lll}
+$t\backslash t+1$ & $\ell ^{\prime }=0$ & $\ell ^{\prime }=1$ \\ 
+$\ell =0$ & $1-\lambda (s)$ & $\lambda (s)$ \\ 
+$\ell =1$ & $\delta $ & $1-\delta $%
+\end{tabular}%
+\end{equation*}%
+where $\lambda (s)=\min \left\{ 1,s\right\} $ is the job finding rate and $%
+\delta \in (0,1)$ is the separation rate.
+
+\textbf{Distribution}%
+\begin{equation*}
+\mu (a^{\prime },\ell ^{\prime },j+1)=\sum_{a}\sum_{\ell }I_{\left\{
+a^{\prime }=g_{a}(a,\ell ,j)\right\} }\pi \left( \ell ,\ell ^{\prime
+}|g_{s}(a,\ell ,j)\right) \mu (a,\ell ,j)
+\end{equation*}%
+for $j=1,..,J-1$, with $\mu (a,\ell ,1)$ given.
+
+Calibration
+
+\begin{equation*}
+u(c)=\frac{c^{1-\gamma }}{1-\gamma }
+\end{equation*}%
+\begin{equation*}
+\kappa (s)=\kappa _{0}s^{\kappa _{1}}\text{, }\kappa _{0}>0\text{ and }%
+\kappa _{1}>1
+\end{equation*}%
+\begin{equation*}
+\mu ^{n}<1\text{ replacement rate}
+\end{equation*}%
+\begin{equation*}
+w^{r}\text{ pension benefits}
+\end{equation*}
+
+\end{document}
