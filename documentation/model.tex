@@ -1,0 +1,140 @@
+\documentclass{article}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\setcounter{MaxMatrixCols}{10}
+%TCIDATA{OutputFilter=Latex.dll}
+%TCIDATA{Version=5.50.0.2953}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%TCIDATA{LastRevised=Tuesday, June 02, 2026 14:15:54}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+
+% \input{tcilatex}
+\begin{document}
+
+\title{Life-Cycle Model with Job Search Frictions}
+\author{Alessandro Di Nola}
+\date{}
+\maketitle
+
+\section{Model}
+
+\subsection{State Variables}
+
+\begin{itemize}
+\item Asset holdings $a\in \mathbb{R}_{+}$, discretized as
+\[
+a\in \mathcal{A}
+    =\left\{ \overline{a}_{1},\ldots,\overline{a}_{n_{a}}\right\}.
+\]
+
+\item Employment $\ell \in \left\{ 0,1\right\}$.
+
+\item Age $j=1,\ldots,J$, with retirement age $J_{R}$ satisfying
+$1<J_{R}<J$.
+\end{itemize}
+
+\subsection{Choice Variables}
+
+\begin{itemize}
+\item Search effort $s\in S$, as described below.
+
+\item Next-period asset holdings $a^{\prime }\geq 0$.
+\end{itemize}
+
+The relevant tuple is $(s,a^{\prime },a,\ell ,j)$.
+
+\subsection{Household Problem}
+
+For $j=1,\ldots,J-1$, the recursive problem of the household is
+\begin{align*}
+V(a,\ell ,j)
+    =\max_{s,a^{\prime }}
+    \left\{
+        u(c)-\kappa (s)
+        +\beta \sum_{\ell ^{\prime }}
+            V(a^{\prime },\ell ^{\prime },j+1)
+            \pi (\ell ,\ell ^{\prime }|s)
+    \right\},
+\end{align*}
+subject to
+\begin{align*}
+c+a^{\prime }
+    &=
+    \begin{cases}
+    (1+r)a+w\ell+\mu ^{n}w(1-\ell), & \text{if } j<J_{R},\\
+    (1+r)a+w^{r}, & \text{if } j\geq J_{R},
+    \end{cases} \\
+a^{\prime }&\geq 0,
+\end{align*}
+with terminal condition
+\[
+V_{J}=0.
+\]
+
+The feasible set for search effort is
+\[
+S=
+\begin{cases}
+\left\{ \overline{s}_{1},\ldots,\overline{s}_{n_{s}}\right\},
+    & \text{if } \ell =0 \text{ (unemployed)},\\
+\left\{ 0\right\},
+    & \text{if } \ell =1 \text{ (employed) or } j\geq J_{R}.
+\end{cases}
+\]
+
+The employment transition matrix is
+\[
+\pi (\ell ,\ell ^{\prime }|s)=
+\begin{array}{c@{\quad}cc}
+\toprule
+t\backslash t+1 & \ell ^{\prime }=0 & \ell ^{\prime }=1 \\
+\midrule
+\ell =0 & 1-\lambda (s) & \lambda (s) \\
+\ell =1 & \delta & 1-\delta \\
+\bottomrule
+\end{array}
+\]
+where $\lambda (s)=\min \left\{ 1,s\overline{\lambda }\right\}$ is the
+job-finding rate, $\overline{\lambda }\geq 0$ is the baseline
+job-finding rate, and $\delta \in (0,1)$ is the separation rate.
+
+\subsection{Distribution}
+
+For $j=1,\ldots,J-1$, the distribution evolves according to
+\[
+\mu (a^{\prime },\ell ^{\prime },j+1)
+    =\sum_{a}\sum_{\ell }
+        I_{\left\{ a^{\prime }=g_{a}(a,\ell ,j)\right\} }
+        \pi \left( \ell ,\ell ^{\prime }|g_{s}(a,\ell ,j)\right)
+        \mu (a,\ell ,j),
+\]
+with $\mu (a,\ell ,1)$ given. For example, all agents start with zero
+assets, and $\ell$ is drawn from an arbitrary distribution.
+
+\subsection{Calibration}
+
+\begin{align*}
+u(c)&=\frac{c^{1-\gamma }}{1-\gamma },
+    & \gamma &>0,\quad \gamma \neq 1, \\
+\kappa (s)&=\kappa _{0}s^{\kappa _{1}},
+    & \kappa _{0}&\geq 0,\quad \kappa _{1}>1.
+\end{align*}
+
+The replacement rate satisfies
+\[
+\mu ^{n}<1,
+\]
+and pension benefits are denoted by
+\[
+w^{r}.
+\]
+
+For $\ell =0$, the choice set is
+\[
+S=\left\{0,0.4,0.8,1.2,1.6,2.0\right\}.
+\]
+
+\end{document}
